@@ -2,8 +2,18 @@ import { createClient } from '@supabase/supabase-js'
 import type { Statut } from '../domain/anomalies'
 import type { Anomalie, Api, Session } from './api'
 
-const url: string | undefined = import.meta.env.VITE_SUPABASE_URL
-const cle: string | undefined = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
+// En ligne : la base Supabase du projet. Ces deux valeurs sont PUBLIQUES (la clé
+// "publishable" est faite pour être dans le site, la sécurité vient des règles RLS).
+// Ne mets JAMAIS ici la clé secrète (secret ou service_role).
+const EN_LIGNE = {
+  url: 'https://snduodcqbangrcdndjlj.supabase.co',
+  cle: 'sb_publishable_jpZ0-1tDyCNB_6SBGD2sFA_1t_DiSI0',
+}
+
+// Sur le PC (npm run dev), sans .env.local : base de démonstration locale.
+const url: string | undefined = import.meta.env.VITE_SUPABASE_URL || (import.meta.env.PROD ? EN_LIGNE.url : undefined)
+const cle: string | undefined =
+  import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || (import.meta.env.PROD ? EN_LIGNE.cle : undefined)
 
 /** Supabase demande un e-mail : l'identifiant devient une adresse qui ne reçoit rien.
     Exemple : CHEF01 → chef01@frost-track.invalid */

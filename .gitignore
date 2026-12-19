@@ -5,3 +5,4 @@ dist
 .env.*
 !.env.example
 _a_supprimer
+!.env.production
