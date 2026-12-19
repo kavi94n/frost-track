@@ -1,0 +1,41 @@
+@import 'tailwindcss';
+
+/* Couleurs et police de FROST TRACK.
+   Chaque couleur crée des classes Tailwind : bg-nuit, text-nuit, border-nuit... */
+@theme {
+  --font-sans: 'Barlow', system-ui, sans-serif;
+
+  --color-nuit: #0b2545;
+  --color-nuit-clair: #1b3d66;
+  --color-action: #13518c;
+  --color-glacier: #d6ecf8;
+  --color-glacier-vif: #a9d8ef;
+  --color-givre: #f4f9fd;
+  --color-bord: #bbd0e3;
+  --color-texte-doux: #47617c;
+  --color-alerte: #8f1d1d;
+  --color-alerte-clair: #fcebeb;
+  --color-valide: #0f6e56;
+  --color-valide-clair: #e1f5ee;
+  --color-retard: #6b4300;
+  --color-retard-clair: #ffe7b8;
+}
+
+@layer base {
+  body {
+    @apply bg-givre font-sans text-nuit antialiased;
+    /* Évite le zoom accidentel au double appui avec des gants. */
+    touch-action: manipulation;
+  }
+
+  @media print {
+    body {
+      background: white;
+    }
+  }
+
+  :focus-visible {
+    outline: 3px solid #e08a00;
+    outline-offset: 3px;
+  }
+}
