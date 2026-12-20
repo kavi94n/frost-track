@@ -1,11 +1,12 @@
-import { IconChevronRight, IconClipboardList, IconForklift, type Icon } from '@tabler/icons-react'
+import { IconChevronRight, IconClipboardList, IconForklift, IconShieldCheck, type Icon } from '@tabler/icons-react'
 import { Link } from 'react-router-dom'
 import { BandeauPrototype } from './components/BandeauPrototype'
 import { Logo } from './components/Logo'
 
 const CHOIX: { lien: string; titre: string; texte: string; Icone: Icon }[] = [
-  { lien: '/signaler', titre: 'Signaler une anomalie', texte: 'Salariés, avec le matricule', Icone: IconForklift },
-  { lien: '/admin', titre: 'Espace hiérarchie', texte: "Chef d'équipe, responsable, directrice", Icone: IconClipboardList },
+  { lien: '/signaler', titre: 'Signaler une anomalie', texte: 'Salariés, avec le matricule secret', Icone: IconForklift },
+  { lien: '/securite', titre: "Sécurité de l'entrepôt", texte: 'Les règles à respecter par tous', Icone: IconShieldCheck },
+  { lien: '/admin', titre: 'Espace hiérarchie', texte: "Chef d'équipe, responsable, directrice, technicien", Icone: IconClipboardList },
 ]
 
 /** Page d'accueil : on choisit son espace. Les QR codes mènent directement à /signaler. */

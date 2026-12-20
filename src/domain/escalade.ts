@@ -54,9 +54,9 @@ export function escalade({ gravite, statut, cree_le }: AEscalader, maintenant: D
 
 /** Les alertes que voit chaque personne : le responsable voit celles qui lui sont remontées,
     la directrice celles qui lui sont remontées. Le chef voit tout ce qui est en retard. */
-export function estAlertePour(role: Niveau, e: Escalade | null): boolean {
+export function estAlertePour(role: Niveau | 'technicien', e: Escalade | null): boolean {
   if (!e || e.niveau === 'chef') return false
-  return role === 'chef' || role === 'responsable' || e.niveau === 'directrice'
+  return role !== 'directrice' || e.niveau === 'directrice'
 }
 
 /** 45 → "45 min", 60 → "1 h", 135 → "2 h 15" */

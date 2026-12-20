@@ -27,6 +27,7 @@ export function EtapeDetails({ proposition, zoneScannee, onSuite }: Props) {
   const [titreLibre, setTitreLibre] = useState('')
   const [phrase, setPhrase] = useState('')
   const [texte, setTexte] = useState('')
+  const [emplacement, setEmplacement] = useState('')
   const [zone, setZone] = useState(zoneScannee)
   const [gravite, setGravite] = useState<Gravite>(proposition.gravite)
   const [verifier, setVerifier] = useState(false)
@@ -46,7 +47,7 @@ export function EtapeDetails({ proposition, zoneScannee, onSuite }: Props) {
 
   function continuer() {
     setVerifier(true)
-    if (!manque && zone) onSuite({ titre, description, zone, gravite })
+    if (!manque && zone) onSuite({ titre, description, zone, gravite, emplacement: emplacement.trim() || null, technique: proposition.technique ?? false })
   }
 
   return (
@@ -77,6 +78,17 @@ export function EtapeDetails({ proposition, zoneScannee, onSuite }: Props) {
           onChange={(e) => setTexte(e.target.value)}
         />
       </section>
+
+      <ChampTexte
+        libelle="Adresse de l'emplacement (facultatif)"
+        placeholder="Ex. 12-03-B"
+        value={emplacement}
+        maxLength={30}
+        autoCapitalize="characters"
+        autoComplete="off"
+        spellCheck={false}
+        onChange={(e) => setEmplacement(e.target.value)}
+      />
 
       {!zoneScannee && (
         <section>

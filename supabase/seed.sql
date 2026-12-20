@@ -1,5 +1,6 @@
 -- Salariés inventés. Ne mets jamais ici le nom ou le matricule d'un vrai collègue.
-select prive.creer_salarie(matricule, nom)
+-- Chaque ligne affiche le matricule secret tiré au hasard.
+select matricule, prive.creer_salarie(matricule, nom) as matricule_secret
 from (values
   ('S001', 'Alex Martin'),
   ('S002', 'Samira Petit'),

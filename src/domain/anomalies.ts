@@ -19,6 +19,8 @@ export interface Proposition {
   /** Phrases prêtes à toucher, pour éviter le clavier avec des gants. */
   phrases: string[]
   gravite: Gravite
+  /** Panne d'équipement : envoyée aussi aux techniciens. */
+  technique?: boolean
 }
 
 export const PROPOSITIONS: Proposition[] = [
@@ -31,7 +33,20 @@ export const PROPOSITIONS: Proposition[] = [
   },
   { titre: 'Marchandise inconnue', phrases: ['Carton sans référence', 'Produit au mauvais endroit'], gravite: 'normale' },
   { titre: 'Chariot élévateur', phrases: ['Batterie faible', 'Fourches en panne', 'Bruit anormal', 'Fuite'], gravite: 'normale' },
-  { titre: 'Palettier / rack', phrases: ['Lisse déformée', 'Montant abîmé', 'Goupille manquante'], gravite: 'critique' },
+  {
+    titre: 'Palettier / rack',
+    phrases: [
+      'Palettier bloqué, ne bouge plus',
+      'Détecteur en défaut',
+      'Bloqué à mi-course',
+      'Alarme ou voyant allumé',
+      'Lisse déformée',
+      'Montant abîmé',
+      'Goupille manquante',
+    ],
+    gravite: 'critique',
+    technique: true, // les techniciens du site interviennent sur les palettiers
+  },
   { titre: 'Sécurité', phrases: ['Glace au sol', 'Passage bloqué', 'Charge instable', 'Porte bloquée'], gravite: 'critique' },
 ]
 

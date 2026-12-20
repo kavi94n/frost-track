@@ -46,13 +46,15 @@ function creerApiSupabase(): Api {
   }
 
   return {
-    async signaler({ titre, description, zone, gravite }, matricule) {
+    async signaler({ titre, description, zone, gravite, emplacement, technique }, matricule) {
       const { data, error } = await supabase.rpc('signaler', {
-        p_matricule: matricule,
+        p_code: matricule,
         p_titre: titre,
         p_description: description,
         p_zone: zone,
         p_gravite: gravite,
+        p_emplacement: emplacement || null,
+        p_technique: technique ?? false,
       })
       if (error) throw error
       return data as number | null
@@ -76,7 +78,7 @@ function creerApiSupabase(): Api {
     async anomalies() {
       const { data, error } = await supabase
         .from('anomalies')
-        .select('id, titre, description, zone, gravite, statut, cree_le, salaries(nom), profiles(nom)')
+        .select('id, titre, description, zone, gravite, emplacement, technique, statut, cree_le, salaries(nom), profiles(nom)')
         .order('cree_le', { ascending: false })
       if (error) throw error
       type Ligne = Omit<Anomalie, 'declarant'> & {

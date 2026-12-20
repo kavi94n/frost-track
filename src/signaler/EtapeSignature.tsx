@@ -1,4 +1,4 @@
-import { IconEye, IconSend } from '@tabler/icons-react'
+import { IconAlertTriangle, IconEye, IconSend } from '@tabler/icons-react'
 import { useRef, useState } from 'react'
 import { api } from '../api'
 import type { Signalement } from '../api/api'
@@ -12,7 +12,7 @@ interface Props {
   onEnvoye: (numero: number) => void
 }
 
-/** Écran 3 : matricule, puis envoi. */
+/** Écran 3 : matricule secret, puis envoi. */
 export function EtapeSignature({ signalement, onEnvoye }: Props) {
   const [matricule, setMatricule] = useState('')
   const [erreur, setErreur] = useState('')
@@ -21,14 +21,14 @@ export function EtapeSignature({ signalement, onEnvoye }: Props) {
 
   async function envoyer() {
     if (enCours.current) return // évite le double envoi
-    if (!matricule.trim()) return setErreur('Écrivez votre matricule.')
+    if (!matricule.trim()) return setErreur('Écrivez votre matricule secret.')
     enCours.current = true
     setEnvoi(true)
     setErreur('')
     try {
       const numero = await api.signaler(signalement, matricule)
       if (numero !== null) return onEnvoye(numero)
-      setErreur('Matricule inconnu. Vérifiez-le, ou demandez à votre chef.')
+      setErreur('Matricule secret incorrect. Vérifiez-le, ou demandez à votre chef.')
     } catch {
       setErreur("Le signalement n'est pas parti. Réessayez, ou prévenez votre chef de vive voix.")
     } finally {
@@ -44,10 +44,17 @@ export function EtapeSignature({ signalement, onEnvoye }: Props) {
         <br />
         {signalement.description}
         <br />
+        {signalement.emplacement && (
+          <>
+            Emplacement : {signalement.emplacement}
+            <br />
+          </>
+        )}
         {ZONES[signalement.zone]}, gravité {GRAVITES[signalement.gravite].toLowerCase()}
       </p>
       <ChampTexte
-        libelle="Matricule"
+        libelle="Matricule secret"
+        type="password"
         value={matricule}
         maxLength={12}
         autoComplete="off"
@@ -58,6 +65,10 @@ export function EtapeSignature({ signalement, onEnvoye }: Props) {
       <p className="flex items-center gap-3 rounded-xl bg-glacier p-4 text-lg font-semibold">
         <IconEye size={28} aria-hidden="true" className="shrink-0" />
         Votre nom sera visible par votre hiérarchie.
+      </p>
+      <p className="flex items-center gap-3 rounded-xl bg-alerte-clair p-4 text-lg font-semibold text-alerte">
+        <IconAlertTriangle size={28} aria-hidden="true" className="shrink-0" />
+        Toute fausse déclaration est interdite et peut être sanctionnée.
       </p>
       {erreur && <MessageErreur>{erreur}</MessageErreur>}
       <BoutonPrincipal onClick={envoyer}>

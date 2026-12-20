@@ -1,4 +1,5 @@
 import {
+  IconTool,
   IconAlertTriangle,
   IconBellRinging,
   IconClock,
@@ -89,8 +90,17 @@ export function ListeAnomalies({
                 <p className="text-texte-doux">N° {a.id}</p>
                 <p className="text-xl font-semibold break-words">{a.titre}</p>
                 <p className="break-words">{a.description}</p>
+                {a.emplacement && (
+                  <p className="font-semibold break-words">Emplacement : {a.emplacement}</p>
+                )}
               </div>
               <div className="flex flex-wrap gap-2">
+                {a.technique && (
+                  <span className={`${BADGE} bg-glacier text-nuit`}>
+                    <IconTool size={18} aria-hidden="true" />
+                    Technicien
+                  </span>
+                )}
                 {a.gravite === "critique" && (
                   <span className={`${BADGE} bg-alerte-clair text-alerte`}>
                     <IconAlertTriangle size={18} aria-hidden="true" />

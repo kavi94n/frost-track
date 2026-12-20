@@ -11,6 +11,7 @@ const ROLES = {
   chef: "chef d'équipe",
   responsable: 'responsable',
   directrice: 'directrice (lecture seule)',
+  technicien: 'technicien (palettiers)',
 }
 
 const formatHeure = new Intl.DateTimeFormat('fr-FR', { timeStyle: 'medium' })
@@ -34,7 +35,8 @@ export function TableauAdmin({ session, onDeconnecte }: Props) {
     const minuterie = setInterval(() => setMaintenant(new Date()), 30_000)
     return () => clearInterval(minuterie)
   }, [])
-  // Chef d'équipe et responsable ont les mêmes droits ; la directrice lit seulement.
+  // Chef, responsable et technicien changent les statuts (le technicien, sur les pannes
+  // seulement : la base filtre) ; la directrice lit seulement.
   const chef = session.role !== 'directrice'
 
   const charger = useCallback(async () => {

@@ -6,9 +6,13 @@ export interface Signalement {
   description: string
   zone: Zone
   gravite: Gravite
+  /** Adresse de l'emplacement, facultative (ex. 12-03-B). */
+  emplacement?: string | null
+  /** Panne d'équipement : visible aussi par les techniciens. */
+  technique?: boolean
 }
 
-export type RoleAdmin = 'chef' | 'responsable' | 'directrice'
+export type RoleAdmin = 'chef' | 'responsable' | 'directrice' | 'technicien'
 
 export interface Session {
   nom: string
@@ -24,7 +28,7 @@ export interface Anomalie extends Signalement {
 }
 
 export interface Api {
-  /** Renvoie le numéro de l'anomalie, ou null si le matricule est inconnu.
+  /** Renvoie le numéro de l'anomalie, ou null si le matricule secret est faux.
       Lance une erreur si la base ne répond pas. */
   signaler(signalement: Signalement, matricule: string): Promise<number | null>
 

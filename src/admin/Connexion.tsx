@@ -1,6 +1,6 @@
 import { IconLogin } from '@tabler/icons-react'
 import { useState, type FormEvent } from 'react'
-import { api, MODE_LOCAL } from '../api'
+import { api } from '../api'
 import type { Session } from '../api/api'
 import { BoutonPrincipal } from '../components/BoutonPrincipal'
 import { ChampTexte } from '../components/ChampTexte'
@@ -54,12 +54,6 @@ export function Connexion({ onConnecte }: { onConnecte: (session: Session) => vo
         <IconLogin size={28} aria-hidden="true" />
         {envoi ? 'Connexion…' : 'Se connecter'}
       </BoutonPrincipal>
-      {MODE_LOCAL && (
-        <p className="rounded-xl border-2 border-dashed border-bord p-4 text-texte-doux">
-          Mode local : identifiants chef01, resp01 ou dir01, code frost-2026. Ce cadre n'existe pas
-          en ligne.
-        </p>
-      )}
     </form>
   )
 }

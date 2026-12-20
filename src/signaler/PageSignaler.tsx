@@ -1,7 +1,6 @@
 import { IconAlertTriangle, IconArrowLeft, IconCircleCheck, IconMapPin } from '@tabler/icons-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { MODE_LOCAL } from '../api'
 import type { Signalement } from '../api/api'
 import { BandeauPrototype } from '../components/BandeauPrototype'
 import { BoutonPrincipal } from '../components/BoutonPrincipal'
@@ -106,18 +105,20 @@ export function PageSignaler() {
             {signalement && <EtapeSignature signalement={signalement} onEnvoye={setNumero} />}
           </>
         )}
-        <Link
-          to="/admin"
-          className="mt-8 flex min-h-14 items-center justify-center text-lg font-semibold text-action underline underline-offset-4"
-        >
-          Espace hiérarchie
-        </Link>
-        {MODE_LOCAL && (
-          <p className="mt-8 rounded-xl border-2 border-dashed border-bord p-4 text-texte-doux">
-            Mode local, base de démonstration. Matricules S001, S002, S003. Ce cadre
-            n'existe pas en ligne.
-          </p>
-        )}
+        <div className="mt-8 flex flex-wrap justify-center gap-x-8">
+          <Link
+            to="/securite"
+            className="flex min-h-14 items-center text-lg font-semibold text-action underline underline-offset-4"
+          >
+            Règles de sécurité
+          </Link>
+          <Link
+            to="/admin"
+            className="flex min-h-14 items-center text-lg font-semibold text-action underline underline-offset-4"
+          >
+            Espace hiérarchie
+          </Link>
+        </div>
       </main>
     </div>
   )

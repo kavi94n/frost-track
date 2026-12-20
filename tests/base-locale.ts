@@ -1,5 +1,5 @@
 // Une vraie base PostgreSQL en mémoire, préparée comme Supabase. Ni Docker, ni Internet.
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { PGlite } from '@electric-sql/pglite'
 
 const PREPARATION = `
@@ -23,17 +23,22 @@ export const CHEF = '00000000-0000-0000-0000-000000000001'
 export const DIRECTRICE = '00000000-0000-0000-0000-000000000002'
 export const RESPONSABLE = '00000000-0000-0000-0000-000000000004'
 export const SANS_PROFIL = '00000000-0000-0000-0000-000000000003'
+export const TECHNICIEN = '00000000-0000-0000-0000-000000000005'
 
 export async function creerBase() {
   const db = await PGlite.create()
   await db.exec(PREPARATION)
-  await db.exec(readFileSync('supabase/migrations/20261217000000_base.sql', 'utf8'))
+  // Toutes les migrations, dans l'ordre, comme sur Supabase.
+  for (const fichier of readdirSync('supabase/migrations').sort()) {
+    await db.exec(readFileSync(`supabase/migrations/${fichier}`, 'utf8'))
+  }
   await db.exec(`
-    insert into auth.users values ('${CHEF}'), ('${RESPONSABLE}'), ('${DIRECTRICE}'), ('${SANS_PROFIL}');
+    insert into auth.users values ('${CHEF}'), ('${RESPONSABLE}'), ('${DIRECTRICE}'), ('${SANS_PROFIL}'), ('${TECHNICIEN}');
     insert into public.profiles values
       ('${CHEF}', 'Nadia Robert', 'chef'),
       ('${RESPONSABLE}', 'Marc Dubois', 'responsable'),
-      ('${DIRECTRICE}', 'Claire Morel', 'directrice');
+      ('${DIRECTRICE}', 'Claire Morel', 'directrice'),
+      ('${TECHNICIEN}', 'Yanis Leroy', 'technicien');
   `)
 
   /** Administrateur : tous les droits, comme l'éditeur SQL de Supabase. */

@@ -2,7 +2,7 @@
 
 Signalement et suivi d'anomalies en entrepôt frigorifique. Démo personnelle et indépendante, données fictives.
 
-- `/signaler` : salariés, sans compte, avec leur matricule.
+- `/signaler` : salariés, sans compte, avec leur matricule secret.
 - `/admin` : chef d'équipe, responsable et directrice, avec un identifiant et un code.
 
 ## Lancer l’application
@@ -13,7 +13,8 @@ npm run dev
 ```
 
 Ouvrir http://localhost:5173/signaler. Sans Supabase, une base de démonstration tourne sur le PC :
-matricule `S001`, `S002` ou `S003`. Elle est vidée à chaque arrêt.
+matricule secret `K7P4QX` (Alex Martin), `M3R8TZ` (Samira Petit) ou `W5H2NC` (Lucas Bernard).
+Elle est vidée à chaque arrêt.
 
 Pour /admin en local : identifiant `chef01`, `resp01` ou `dir01`, code `frost-2026`.
 
@@ -39,22 +40,44 @@ Les tests créent une vraie base PostgreSQL en mémoire. Rien n'est envoyé en l
 
 | Action | Salarié | Chef d'équipe | Responsable | Directrice |
 |---|:-:|:-:|:-:|:-:|
-| Signaler | avec son matricule | avec son compte | avec son compte | non |
+| Signaler | avec son matricule secret | avec son compte | avec son compte | non |
 | Voir les anomalies | non | oui | oui | oui |
 | Changer le statut | non | oui | oui | non |
 
 Seul l'administrateur crée les salariés et les comptes. Un compte `/admin` = un identifiant
 et un code d'au moins 8 caractères. En cas d'oubli, l'administrateur change le code.
 
-Attention : avec le matricule seul, quelqu'un qui connaît le matricule d'un collègue peut
-signaler à sa place. Garde-fou : 10 signalements par heure au plus pour un même matricule.
+## Techniciens
+
+Le compte technicien (`tech01` en démo) voit seulement les signalements **Palettier / rack**
+(palettier bloqué, détecteur en défaut, lisse déformée…) et peut changer leur statut. Il ne voit pas les
+autres anomalies et ne signale pas avec son compte. La hiérarchie voit aussi les pannes,
+avec un badge « Technicien ».
+
+## Matricule secret
+
+Chaque salarié a un code secret de 6 caractères, connu de lui seul : sans ce code, impossible
+de signaler à sa place. Le code n'est jamais gardé en clair (seule son empreinte est enregistrée)
+et la hiérarchie ne peut pas le lire. Garde-fou : 10 signalements par heure au plus par salarié.
+
+Dans Supabase > SQL Editor :
+
+```sql
+-- Nouveau salarié : affiche son code secret, à lui remettre en main propre.
+select prive.creer_salarie('S004', 'Prénom Nom');
+
+-- Code oublié ou divulgué : nouveau code, l'ancien ne marche plus.
+select prive.nouveau_code('S004');
+```
+
+Le code ne s'affiche qu'une fois : note-le avant de fermer la page.
 
 ## Mise en ligne (0 €)
 
 ### 1. Supabase : déjà fait
 
 - Projet `frost-track`, région Paris, offre gratuite.
-- Tables, droits et 3 salariés fictifs (S001, S002, S003) installés.
+- Tables, droits et 3 salariés fictifs (S001, S002, S003) installés, chacun avec son matricule secret.
 - Adresse : `https://snduodcqbangrcdndjlj.supabase.co`
 - Clé publique : `sb_publishable_jpZ0-1tDyCNB_6SBGD2sFA_1t_DiSI0`
   (elle peut être dans le site ; ne mets jamais la clé secrète)
