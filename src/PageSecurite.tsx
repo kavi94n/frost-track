@@ -55,6 +55,27 @@ export function PageSecurite() {
                 </li>
               ))}
             </ul>
+            {t.avertissement && (
+              <div className="mt-5 overflow-hidden rounded-xl border-2 border-alerte bg-alerte-clair">
+                <img
+                  src={`${import.meta.env.BASE_URL}${t.avertissement.photo}`}
+                  alt={t.avertissement.alt}
+                  className="w-full"
+                  loading="lazy"
+                />
+                <div className="space-y-2 p-4">
+                  <p className="flex items-start gap-2 text-xl font-semibold text-alerte">
+                    <IconAlertTriangle size={28} aria-hidden="true" className="shrink-0" />
+                    {t.avertissement.titre}
+                  </p>
+                  {t.avertissement.texte.map((l) => (
+                    <p key={l} className="text-lg">
+                      {l}
+                    </p>
+                  ))}
+                </div>
+              </div>
+            )}
           </section>
         ))}
 

@@ -8,6 +8,8 @@ export interface Theme {
   regles: string[]
   /** Règles vitales, affichées en rouge. */
   important?: boolean
+  /** Avertissement illustré, affiché sous les règles (photo dans public/). */
+  avertissement?: { titre: string; texte: string[]; photo: string; alt: string }
 }
 
 export const THEMES: Theme[] = [
@@ -44,6 +46,17 @@ export const THEMES: Theme[] = [
       'Jamais de passager, et jamais une personne levée sur les fourches.',
       'Jamais de téléphone en conduisant. Pour signaler, je m’arrête d’abord en lieu sûr.',
     ],
+    avertissement: {
+      titre: 'Palettier mobile : ne touchez jamais le boîtier jaune',
+      texte: [
+        'Ce boîtier jaune, au pied du palettier, contient le détecteur qui permet au palettier de bouger en sécurité.',
+        'Un choc avec le chariot peut l’abîmer : le palettier ne bouge plus et un technicien doit intervenir.',
+        'Gardez vos distances avec le boîtier et le rail, fourches basses, en roulant doucement.',
+        'Choc, boîtier abîmé ou voyant anormal : je préviens mon chef et je signale « Palettier / rack », puis « Détecteur en défaut ».',
+      ],
+      photo: 'securite/capteur-palettier.jpg',
+      alt: 'Pied d’un palettier mobile : le boîtier jaune avec son détecteur, entouré en rouge, au-dessus du rail au sol',
+    },
   },
   {
     id: 'stockage',
